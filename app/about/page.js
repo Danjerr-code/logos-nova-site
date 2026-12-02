@@ -1,212 +1,120 @@
-const credentials = [
-  { label: 'Cornell MBA' },
-  { label: 'Marine Corps Veteran' },
-  { label: 'PMP' },
-  { label: 'SDVOSB Certified' },
+import fs from 'node:fs';
+import path from 'node:path';
+import Image from 'next/image';
+import Link from 'next/link';
+import { pageMeta, safeHttpUrl, sbaProfile } from '../../lib/site';
+
+export const metadata = pageMeta({
+  title: 'About',
+  description:
+    'Danjerr Presson is Managing Member of Logos Nova LLC in Austin. Marine Corps 2011 to 2017, Cornell MBA 2024, former Johnson & Johnson finance manager.',
+  path: '/about',
+});
+
+const record = [
+  'U.S. Marine Corps, 2011 to 2017, honorable discharge.',
+  'Cornell MBA in Corporate Finance, 2024. President of the Graduate Student Veteran Association.',
+  'Prior employment: Finance Manager at Johnson & Johnson, supporting a $40 billion divestiture.',
 ];
 
+const credentials = [
+  'PMP (Project Management Professional)',
+  'Lean Six Sigma Black Belt',
+  'Certified ScrumMaster',
+  'Google Advanced Data Analytics',
+  'UPenn AI for Business',
+];
+
+function findHeadshot() {
+  const candidates = ['headshot.jpg', 'headshot.jpeg', 'headshot.png', 'headshot.webp'];
+  for (const name of candidates) {
+    if (fs.existsSync(path.join(process.cwd(), 'public', name))) return `/${name}`;
+  }
+  return null;
+}
+
 export default function AboutPage() {
+  // TODO(danjerr): add public/headshot.jpg (png or webp also work) and set NEXT_PUBLIC_LINKEDIN_URL.
+  const headshot = findHeadshot();
+  const linkedin = safeHttpUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL);
+
   return (
-    <>
-      {/* ── SECTION 1: HERO ──────────────────────────────────── */}
-      <section
-        style={{
-          background: 'linear-gradient(180deg, #0d1829 0%, #080e1a 60%)',
-          padding: '120px 0 100px',
-        }}
-      >
-        <div
-          style={{
-            maxWidth: '1160px',
-            margin: '0 auto',
-            padding: '0 clamp(20px, 5vw, 40px)',
-            borderLeft: '3px solid #c9a84c',
-            paddingLeft: '32px',
-          }}
-        >
-          {/* Eyebrow */}
-          <p
-            style={{
-              fontSize: '11px',
-              fontWeight: '500',
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              color: '#c9a84c',
-              marginBottom: '20px',
-            }}
-          >
-            About
-          </p>
-
-          {/* Headline line 1 */}
-          <p
-            style={{
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontSize: 'clamp(28px, 6vw, 88px)',
-              fontWeight: '700',
-              letterSpacing: '-0.03em',
-              color: '#ffffff',
-              lineHeight: '1.1',
-              marginBottom: '24px',
-            }}
-          >
-            AI is the most powerful force multiplier of our era.
-          </p>
-
-          {/* Headline line 2 */}
-          <p
-            style={{
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontSize: 'clamp(24px, 5vw, 72px)',
-              fontWeight: '700',
-              letterSpacing: '-0.03em',
-              color: '#ffffff',
-              lineHeight: '1.1',
-              marginBottom: '36px',
-            }}
-          >
-            We help organizations use it.
-          </p>
-
-          {/* Subline */}
-          <p
-            style={{
-              fontSize: '18px',
-              color: '#9aa0b0',
-              lineHeight: '1.6',
-            }}
-          >
-            Founded by a Marine Corps veteran and Cornell MBA with Fortune 50
-            management experience.
-          </p>
-        </div>
-      </section>
-
-      {/* ── SECTION 2: TRUST MARKS ───────────────────────────── */}
-      <section
-        style={{
-          backgroundColor: '#0a1220',
-          borderTop: '1px solid rgba(201, 168, 76, 0.2)',
-          borderBottom: '1px solid rgba(201, 168, 76, 0.2)',
-          padding: '80px 0',
-        }}
-      >
-        <div
-          style={{
-            maxWidth: '1160px',
-            margin: '0 auto',
-            padding: '0 40px',
-            display: 'flex',
-            flexDirection: 'row',
-            justifyContent: 'center',
-            alignItems: 'flex-start',
-            gap: '40px',
-            flexWrap: 'nowrap',
-          }}
-        >
-          {/* Cornell */}
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: '16px',
-            }}
-          >
-            <div style={{ width: '80px', height: '80px', borderRadius: '50%', border: '2px solid #b31b1b', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ color: '#b31b1b', fontSize: '28px', fontWeight: '700', fontFamily: 'Space Grotesk' }}>C</span>
-            </div>
-            <p
-              style={{
-                fontSize: '10px',
-                fontWeight: '500',
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-                color: '#9aa0b0',
-              }}
-            >
-              Cornell University
-            </p>
+    <article className="page">
+      <div className="wrap">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow">About</p>
+            <h1 className="mt-3 text-[clamp(2.4rem,6vw,4rem)] font-semibold">Danjerr Presson</h1>
+            <p className="mt-3 text-ink">Managing Member, Logos Nova LLC. Austin, Texas.</p>
           </div>
-
-          {/* USMC */}
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              gap: '16px',
-            }}
-          >
-            <div style={{ width: '80px', height: '80px', borderRadius: '50%', border: '2px solid #c9a84c', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ color: '#c9a84c', fontSize: '14px', fontWeight: '700', fontFamily: 'Space Grotesk', letterSpacing: '0.05em' }}>USMC</span>
-            </div>
-            <p
-              style={{
-                fontSize: '10px',
-                fontWeight: '500',
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-                color: '#9aa0b0',
-              }}
-            >
-              U.S. Marine Corps
-            </p>
+          <div>
+            {headshot ? (
+              <Image src={headshot} alt="Danjerr Presson" width={160} height={160} className="headshot" />
+            ) : (
+              <div>
+                <div className="headshot-fallback" role="img" aria-label="Headshot not on file">
+                  DP
+                </div>
+                <p className="mt-2 text-xs tracking-wide text-muted uppercase">Photo not on file</p>
+              </div>
+            )}
           </div>
         </div>
-      </section>
 
-      {/* ── SECTION 3: CREDENTIALS ───────────────────────────── */}
-      <section style={{ backgroundColor: '#080e1a', padding: '80px 0' }}>
-        <div
-          style={{
-            maxWidth: '1160px',
-            margin: '0 auto',
-            padding: '0 clamp(20px, 5vw, 40px)',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '12px',
-          }}
-        >
-          {credentials.flatMap((c, i) => {
-            const tag = (
-              <span
-                key={c.label}
-                style={{
-                  fontSize: 'clamp(10px, 2.5vw, 11px)',
-                  fontWeight: '500',
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  color: '#9aa0b0',
-                }}
-              >
-                {c.label}
-              </span>
-            );
-            if (i < credentials.length - 1) {
-              return [
-                tag,
-                <span
-                  key={c.label + '-sep'}
-                  style={{
-                    display: 'inline-block',
-                    width: '4px',
-                    height: '4px',
-                    borderRadius: '50%',
-                    backgroundColor: '#c9a84c',
-                    opacity: 0.6,
-                    flexShrink: 0,
-                    margin: '0 clamp(8px, 3vw, 28px)',
-                  }}
-                />,
-              ];
-            }
-            return [tag];
-          })}
+        <div className="prose mt-12">
+          <p>
+            Logos Nova is my practice. I deploy AI in finance and operations, and I run a multi-agent organization that ships my own software. The Work page is that system. It is not a client engagement.
+          </p>
+          <p>I am open to operator and AI-deployment roles.</p>
+
+          <h2 className="text-2xl">Record</h2>
+          <ul className="plain-list">
+            {record.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+
+          <h2 className="text-2xl">Tools</h2>
+          <p>Excel, Tableau, Power BI, and financial modeling.</p>
+
+          <h2 className="text-2xl">Credentials</h2>
+          <ul className="plain-list">
+            {credentials.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+
+          {linkedin ? (
+            <p>
+              <a className="text-link" href={linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+            </p>
+          ) : (
+            <p className="text-sm text-gold">LinkedIn (TODO URL)</p>
+          )}
+
+          <h2 className="text-2xl">A secondary credential</h2>
+          <p>
+            Logos Nova LLC holds active SBA certifications as a Service-Disabled Veteran-Owned Small Business (SDVOSB) and a Veteran-Owned Small Business (VOSB), from May 7, 2026 to May 7, 2029. UEI QQNAYG2H7673. CAGE 1ACY0.
+          </p>
+          <p>
+            <a
+              className="text-link"
+              href={sbaProfile}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              SBA certification profile
+            </a>
+          </p>
+          <p>The work I am taking is finance, operations, and AI deployment.</p>
         </div>
-      </section>
-    </>
+
+        <Link href="/contact" className="btn btn-primary mt-10">
+          Send a message
+        </Link>
+      </div>
+    </article>
   );
 }

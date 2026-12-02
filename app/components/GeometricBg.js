@@ -11,8 +11,9 @@ export default function GeometricBg() {
     let particles = [];
 
     const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const parent = canvas.parentElement;
+      canvas.width = parent?.clientWidth || window.innerWidth;
+      canvas.height = parent?.clientHeight || window.innerHeight;
     };
 
     const createParticles = () => {
@@ -74,6 +75,15 @@ export default function GeometricBg() {
 
     resize();
     createParticles();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      particles.forEach((p) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(201, 168, 76, ${p.opacity})`;
+        ctx.fill();
+      });
+      return () => window.removeEventListener('resize', handleResize);
+    }
     animate();
 
     window.addEventListener('resize', handleResize);
