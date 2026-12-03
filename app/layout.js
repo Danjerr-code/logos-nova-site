@@ -2,11 +2,40 @@ import './globals.css';
 import NavBar from './components/NavBar';
 import Logo from './components/Logo';
 import Link from 'next/link';
+import { siteUrl, structuredData } from '../lib/site';
+
+const description =
+  'AI Automation Consulting for Federal and Commercial Clients. SDVOSB Certified. Austin, Texas.';
 
 export const metadata = {
-  title: 'Logos Nova LLC | AI Automation Consulting',
-  description:
-    'AI Automation Consulting for Federal and Commercial Clients. SDVOSB Certified. Austin, Texas.',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'Logos Nova LLC | AI Automation Consulting',
+    template: '%s | Logos Nova LLC',
+  },
+  description,
+  applicationName: 'Logos Nova LLC',
+  robots: { index: true, follow: true },
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: '/',
+    siteName: 'Logos Nova LLC',
+    title: 'Logos Nova LLC | AI Automation Consulting',
+    description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Logos Nova LLC | AI Automation Consulting',
+    description,
+  },
+};
+
+export const viewport = {
+  themeColor: '#080e1a',
+  width: 'device-width',
+  initialScale: 1,
 };
 
 const footerLinks = [
@@ -14,9 +43,12 @@ const footerLinks = [
   { href: '/services', label: 'Services' },
   { href: '/assessment', label: 'Assessment' },
   { href: '/contact', label: 'Contact' },
+  { href: '/privacy', label: 'Privacy' },
 ];
 
 export default function RootLayout({ children }) {
+  const jsonLd = structuredData(null);
+
   return (
     <html lang="en">
       <head>
@@ -28,8 +60,9 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body style={{ backgroundColor: '#080e1a', minHeight: '100vh' }}>
+        <a className="skip-link" href="#main">Skip to content</a>
         <NavBar />
-        <main style={{ paddingTop: '64px' }}>{children}</main>
+        <main id="main" style={{ paddingTop: '64px' }}>{children}</main>
 
         <footer
           style={{
@@ -104,6 +137,10 @@ export default function RootLayout({ children }) {
             © 2026 Logos Nova LLC. All rights reserved.
           </p>
         </footer>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </body>
     </html>
   );

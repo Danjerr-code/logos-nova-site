@@ -5,10 +5,42 @@ import { useState } from 'react';
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [focused, setFocused] = useState(null);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
+  const [values, setValues] = useState({
+    name: '',
+    company: '',
+    email: '',
+    message: '',
+    hp_field: '',
+  });
 
-  function handleSubmit(e) {
+  function update(event) {
+    const { name, value } = event.target;
+    setValues((current) => ({ ...current, [name]: value }));
+  }
+
+  async function handleSubmit(e) {
     e.preventDefault();
-    setSubmitted(true);
+    setSending(true);
+    setError('');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.success) {
+        setError(data.error || 'The message did not send. Email danjerr@logosnova.com.');
+        setSending(false);
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setError('The message did not send. Email danjerr@logosnova.com.');
+      setSending(false);
+    }
   }
 
   const fieldStyle = (name) => ({
@@ -48,13 +80,23 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit}>
                 <input
                   required
+                  name="name"
+                  aria-label="First Name"
+                  autoComplete="name"
                   placeholder="First Name"
+                  value={values.name}
+                  onChange={update}
                   style={fieldStyle('firstName')}
                   onFocus={() => setFocused('firstName')}
                   onBlur={() => setFocused(null)}
                 />
                 <input
+                  name="company"
+                  aria-label="Company"
+                  autoComplete="organization"
                   placeholder="Company"
+                  value={values.company}
+                  onChange={update}
                   style={fieldStyle('company')}
                   onFocus={() => setFocused('company')}
                   onBlur={() => setFocused(null)}
@@ -62,20 +104,39 @@ export default function ContactPage() {
                 <input
                   required
                   type="email"
+                  name="email"
+                  aria-label="Email"
+                  autoComplete="email"
                   placeholder="Email"
+                  value={values.email}
+                  onChange={update}
                   style={fieldStyle('email')}
                   onFocus={() => setFocused('email')}
                   onBlur={() => setFocused(null)}
                 />
                 <textarea
                   required
+                  name="message"
+                  aria-label="Message"
                   placeholder="Message"
+                  value={values.message}
+                  onChange={update}
                   style={{ ...fieldStyle('message'), height: '160px', resize: 'vertical' }}
                   onFocus={() => setFocused('message')}
                   onBlur={() => setFocused(null)}
                 />
+                <label className="hp" aria-hidden="true">
+                  Leave blank
+                  <input name="hp_field" tabIndex={-1} autoComplete="off" value={values.hp_field} onChange={update} />
+                </label>
+                {error ? (
+                  <p role="alert" style={{ color: '#f3c1c1', fontSize: '14px', marginBottom: '16px' }}>
+                    {error}
+                  </p>
+                ) : null}
                 <button
                   type="submit"
+                  disabled={sending}
                   style={{
                     backgroundColor: '#c9a84c',
                     color: '#080e1a',

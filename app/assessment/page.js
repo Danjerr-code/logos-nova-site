@@ -474,12 +474,38 @@ export default function AssessmentPage() {
             {results.headline}
           </p>
 
+          {Array.isArray(results.top_strengths) && results.top_strengths.length > 0 && (
+            <div style={{ marginBottom: '40px' }}>
+              <p style={{ fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#c9a84c', marginBottom: '16px' }}>
+                Top Strengths
+              </p>
+              {results.top_strengths.map((item) => (
+                <p key={item} style={{ fontSize: '16px', color: '#e8eaf0', lineHeight: '1.6', marginBottom: '12px' }}>
+                  {item}
+                </p>
+              ))}
+            </div>
+          )}
+
+          {Array.isArray(results.critical_gaps) && results.critical_gaps.length > 0 && (
+            <div style={{ marginBottom: '40px' }}>
+              <p style={{ fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#c9a84c', marginBottom: '16px' }}>
+                Critical Gaps
+              </p>
+              {results.critical_gaps.map((item) => (
+                <p key={item} style={{ fontSize: '16px', color: '#e8eaf0', lineHeight: '1.6', marginBottom: '12px' }}>
+                  {item}
+                </p>
+              ))}
+            </div>
+          )}
+
           {/* Priority recommendations */}
           <p style={{ fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#c9a84c', marginBottom: '24px' }}>
             Priority Recommendations
           </p>
           <div style={{ marginBottom: '56px' }}>
-            {results.priority_recommendations.slice(0, 3).map((rec, i) => (
+            {(Array.isArray(results.priority_recommendations) ? results.priority_recommendations : []).slice(0, 3).map((rec, i) => (
               <div key={i} style={{ borderLeft: '3px solid #c9a84c', paddingLeft: '20px', marginBottom: '28px' }}>
                 <p style={{ fontSize: '12px', color: '#c9a84c', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '8px' }}>
                   {String(i + 1).padStart(2, '0')} · {rec.timeline}
