@@ -1,6 +1,6 @@
 import { siteUrl } from '../lib/site';
 
-const paths = ['/', '/work', '/services', '/about', '/assessment', '/contact', '/privacy'];
+const paths = ['/', '/services', '/about', '/assessment', '/contact', '/privacy'];
 
 export default function sitemap() {
   const lastModified = new Date('2026-12-02');

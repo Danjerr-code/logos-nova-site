@@ -1,163 +1,444 @@
+'use client';
+
 import Link from 'next/link';
 import GeometricBg from './components/GeometricBg';
 import SupernovaCanvas from './components/SupernovaCanvas';
-import CtaRow from './components/CtaRow';
-import { approach, faqs, hero, problems, services } from '../lib/copy';
-import { pageMeta, sbaProfile } from '../lib/site';
 
-export const metadata = pageMeta({
-  title: { absolute: 'AI that holds up in finance and operations | Logos Nova' },
-  description: hero.subhead,
-  path: '/',
-});
+const capabilities = [
+  {
+    title: 'AI Readiness Assessment',
+    desc: 'Data, process, and infrastructure evaluation with prioritized roadmap.',
+  },
+  {
+    title: 'Agentic Workflow Design',
+    desc: 'Autonomous AI systems that execute tasks without constant human input.',
+  },
+  {
+    title: 'Process Automation',
+    desc: 'Lean methodology meets AI tooling to eliminate waste at the source.',
+  },
+  {
+    title: 'Proposal Development',
+    desc: 'AI-augmented federal and commercial proposal writing and review.',
+  },
+  {
+    title: 'Data and Decision Intelligence',
+    desc: 'Analytics infrastructure that turns raw data into leadership-ready insight.',
+  },
+  {
+    title: 'AI Governance and Compliance',
+    desc: 'NIST AI RMF and CMMC-aligned frameworks for responsible adoption.',
+  },
+];
 
-const proof = [
-  { label: 'United States Marine Corps' },
-  { label: 'Cornell MBA' },
-  { label: 'Prior employment: Johnson & Johnson finance manager on a $40 billion divestiture' },
-  { label: 'SBA-certified SDVOSB', href: sbaProfile },
+const stats = [
+  { label: 'Veteran Owned' },
+  { label: 'Federal + Commercial' },
+  { label: 'SDVOSB Certified' },
 ];
 
 export default function HomePage() {
   return (
     <>
-      <section className="relative overflow-hidden">
+      {/* ── HERO ─────────────────────────────────────────────── */}
+      <section
+        style={{
+          position: 'relative',
+          minHeight: '100vh',
+          backgroundColor: '#080e1a',
+          overflow: 'hidden',
+          display: 'flex',
+          alignItems: 'center',
+        }}
+      >
         <GeometricBg />
-        <div className="hero-pad wrap relative z-10 flex flex-col items-start gap-10 md:flex-row md:items-center">
-          <div className="min-w-0 flex-1">
-            <p className="eyebrow mb-4">Logos Nova</p>
-            <h1 className="max-w-3xl text-[clamp(2.1rem,5vw,3.75rem)] font-semibold tracking-[-0.03em]">
-              {hero.headline}
-            </h1>
-            <p className="lede mt-6">{hero.subhead}</p>
-            <div className="mt-8">
-              <CtaRow />
-            </div>
+
+        {/* Hero content */}
+        <div
+          style={{
+            maxWidth: '1160px',
+            margin: '0 auto',
+            padding: '0 clamp(20px, 5vw, 40px)',
+            paddingTop: 'clamp(120px, 20vw, 180px)',
+            paddingBottom: '140px',
+            position: 'relative',
+            zIndex: 1,
+            width: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '40px',
+          }}
+        >
+          {/* Left column — 55% */}
+          <div style={{ flex: '0 0 58%', minWidth: 0 }}>
+
+          {/* Label */}
+          <p
+            style={{
+              fontSize: '11px',
+              fontWeight: '500',
+              letterSpacing: '0.12em',
+              textTransform: 'uppercase',
+              color: '#c9a84c',
+              marginBottom: '20px',
+            }}
+          >
+            AI Automation Consulting
+          </p>
+
+          {/* Headline */}
+          <h1
+            style={{
+              fontSize: 'clamp(36px, 8vw, 96px)',
+              fontWeight: '700',
+              letterSpacing: '-0.03em',
+              color: '#ffffff',
+              lineHeight: '1.05',
+              maxWidth: '700px',
+              marginBottom: '24px',
+              fontFamily: "'Space Grotesk', sans-serif",
+            }}
+          >
+            Built for the mission.
+          </h1>
+
+          {/* Subheadline */}
+          <p
+            style={{
+              fontSize: 'clamp(15px, 4vw, 18px)',
+              color: '#c8cdd8',
+              maxWidth: '480px',
+              lineHeight: '1.7',
+              marginBottom: '48px',
+            }}
+          >
+            Federal and commercial AI implementation, from readiness assessment
+            to deployed automation.
+          </p>
+
+          {/* Buttons */}
+          <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+            <Link
+              href="/assessment"
+              style={{
+                backgroundColor: '#c9a84c',
+                color: '#080e1a',
+                padding: 'clamp(10px, 3vw, 13px) clamp(16px, 4vw, 28px)',
+                whiteSpace: 'nowrap',
+                fontSize: '13px',
+                fontWeight: '500',
+                letterSpacing: '0.04em',
+                borderRadius: '3px',
+                border: 'none',
+                cursor: 'pointer',
+                display: 'inline-block',
+                transition: 'all 0.2s ease',
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.boxShadow = '0 0 20px rgba(201,168,76,0.35)';
+                e.currentTarget.style.transform = 'translateY(-1px)';
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.boxShadow = 'none';
+                e.currentTarget.style.transform = 'translateY(0)';
+              }}
+            >
+              Assess Your Readiness
+            </Link>
+            <Link
+              href="/contact"
+              style={{
+                backgroundColor: 'transparent',
+                color: '#e8eaf0',
+                padding: 'clamp(10px, 3vw, 13px) clamp(16px, 4vw, 28px)',
+                whiteSpace: 'nowrap',
+                fontSize: '13px',
+                border: '1px solid rgba(255,255,255,0.06)',
+                borderRadius: '3px',
+                cursor: 'pointer',
+                display: 'inline-block',
+              }}
+            >
+              Schedule a Call
+            </Link>
           </div>
-          <div className="hidden w-full max-w-[380px] shrink-0 md:block">
+
+          {/* Stats row */}
+          <div
+            style={{
+              marginTop: '80px',
+              paddingTop: '32px',
+              borderTop: '1px solid rgba(255,255,255,0.06)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '24px',
+              flexWrap: 'nowrap',
+              overflowX: 'auto',
+            }}
+          >
+            {stats.flatMap((s, i) => {
+              const label = (
+                <span
+                  key={s.label}
+                  style={{
+                    fontSize: '11px',
+                    letterSpacing: '0.08em',
+                    textTransform: 'uppercase',
+                    color: '#9aa0b0',
+                  }}
+                >
+                  {s.label}
+                </span>
+              );
+              if (i < stats.length - 1) {
+                return [
+                  label,
+                  <span
+                    key={s.label + '-dot'}
+                    style={{
+                      display: 'inline-block',
+                      width: '4px',
+                      height: '4px',
+                      borderRadius: '50%',
+                      backgroundColor: '#c9a84c',
+                      opacity: 0.6,
+                      flexShrink: 0,
+                    }}
+                  />,
+                ];
+              }
+              return [label];
+            })}
+          </div>
+
+          </div>{/* end left column */}
+
+          {/* Right column — 45%, hidden on mobile */}
+          <div
+            className="hidden md:flex"
+            style={{
+              flex: '0 0 42%',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
             <SupernovaCanvas />
           </div>
+
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-navy-2" aria-label="Record">
-        <ul className="wrap grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
-          {proof.map((item) => (
-            <li key={item.label} className="text-sm text-ink">
-              {item.href ? (
-                <a className="text-link" href={item.href} target="_blank" rel="noopener noreferrer">
-                  {item.label}
-                </a>
-              ) : (
-                item.label
-              )}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="py-20" id="problem">
-        <div className="wrap">
-          <p className="eyebrow">The problem</p>
-          <h2 className="mt-3 max-w-2xl text-3xl md:text-4xl">A pilot is not a close.</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {problems.map((item) => (
-              <article key={item.title} className="border-t border-gold/40 pt-5">
-                <h3 className="text-lg">{item.title}</h3>
-                <p className="mt-3 text-sm text-muted">{item.text}</p>
-              </article>
-            ))}
+      {/* ── CAPABILITIES ─────────────────────────────────────── */}
+      <section
+        style={{
+          backgroundColor: '#0d1626',
+          borderTop: '1px solid rgba(255,255,255,0.06)',
+          borderBottom: '1px solid rgba(255,255,255,0.06)',
+          padding: '80px 0',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '1160px',
+            margin: '0 auto',
+            padding: '0 40px',
+            display: 'flex',
+            gap: '80px',
+            alignItems: 'flex-start',
+            flexWrap: 'wrap',
+          }}
+        >
+          {/* Left column */}
+          <div style={{ flex: '0 0 260px', minWidth: '220px' }}>
+            <p
+              style={{
+                fontSize: '11px',
+                fontWeight: '500',
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                color: '#c9a84c',
+                marginBottom: '16px',
+              }}
+            >
+              Capabilities
+            </p>
+            <h2
+              style={{
+                fontSize: '36px',
+                maxWidth: '300px',
+                lineHeight: '1.15',
+                fontFamily: "'Space Grotesk', sans-serif",
+                color: '#ffffff',
+              }}
+            >
+              What we build and deliver
+            </h2>
           </div>
-        </div>
-      </section>
 
-      <section className="border-t border-white/10 bg-navy-2 py-20" id="approach">
-        <div className="wrap">
-          <p className="eyebrow">Approach</p>
-          <h2 className="mt-3 max-w-2xl text-3xl md:text-4xl">How a pilot becomes the work.</h2>
-          <ol className="mt-10 grid gap-8 md:grid-cols-3">
-            {approach.map((step) => (
-              <li key={step.num}>
-                <p className="eyebrow">{step.num}</p>
-                <h3 className="mt-3 text-xl">{step.title}</h3>
-                <p className="mt-3 text-sm text-muted">{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="py-20" id="work">
-        <div className="wrap max-w-3xl">
-          <p className="eyebrow">Work</p>
-          <h2 className="mt-3 text-3xl md:text-4xl">My own practice, not a client engagement.</h2>
-          <p className="lede mt-5">
-            I design and run a multi-agent organization: Claude Code agents with defined roles, a ticketing workflow, and guardrails. It has shipped several live web products. Counts and names stay blank on the case study until I can take them from the operating record.
-          </p>
-          <Link href="/work" className="text-link mt-6 inline-block text-sm">
-            Read the operating case study
-          </Link>
-        </div>
-      </section>
-
-      <section className="border-t border-white/10 py-20" id="about">
-        <div className="wrap max-w-3xl">
-          <p className="eyebrow">About</p>
-          <h2 className="mt-3 text-3xl md:text-4xl">Logos Nova is the practice of Danjerr Presson.</h2>
-          <p className="lede mt-5">
-            One person, in Austin. United States Marine Corps, Cornell MBA, and prior employment as a Johnson & Johnson finance manager. The full record, credentials, and a headshot placeholder are on the About page.
-          </p>
-          <Link href="/about" className="text-link mt-6 inline-block text-sm">
-            Read the record
-          </Link>
-        </div>
-      </section>
-
-      <section className="border-t border-white/10 bg-navy-2 py-20" id="services">
-        <div className="wrap">
-          <p className="eyebrow">Services</p>
-          <h2 className="mt-3 max-w-xl text-3xl md:text-4xl">Finance, operations, and the adoption work around them.</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {services.map((service) => (
-              <Link key={service.href} href={service.href} className="card block hover:border-gold/40">
-                <h3 className="text-lg">{service.title}</h3>
-                <p className="mt-3 text-sm text-muted">{service.text}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20" id="faq">
-        <div className="wrap max-w-3xl">
-          <p className="eyebrow">FAQ</p>
-          <h2 className="mt-3 text-3xl md:text-4xl">Direct answers.</h2>
-          <div className="faq mt-8">
-            {faqs.map((item) => (
-              <details key={item.q} className="border-t border-white/10 py-4">
-                <summary className="cursor-pointer font-display text-lg text-white">{item.q}</summary>
-                <p className="mt-3 text-sm text-muted">
-                  {item.a}{' '}
-                  {item.href ? (
-                    <Link href={item.href} className="text-link">
-                      {item.hrefLabel}
-                    </Link>
-                  ) : null}
+          {/* Right column: 2×3 grid */}
+          <div
+            style={{
+              flex: '1 1 500px',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(2, 1fr)',
+              columnGap: '40px',
+            }}
+          >
+            {capabilities.map((c) => (
+              <div
+                key={c.title}
+                style={{
+                  borderTop: '1px solid rgba(201,168,76,0.25)',
+                  paddingTop: '20px',
+                  marginBottom: '32px',
+                }}
+              >
+                <h3
+                  style={{
+                    fontSize: '15px',
+                    fontFamily: "'Space Grotesk', sans-serif",
+                    color: '#ffffff',
+                    fontWeight: '500',
+                    marginBottom: '8px',
+                  }}
+                >
+                  {c.title}
+                </h3>
+                <p
+                  style={{
+                    fontSize: '13px',
+                    color: '#9aa0b0',
+                    lineHeight: '1.6',
+                  }}
+                >
+                  {c.desc}
                 </p>
-              </details>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-t border-white/10 py-20">
-        <div className="wrap max-w-3xl">
-          <h2 className="text-3xl md:text-4xl">Start with the work.</h2>
-          <p className="lede mt-4">
-            Send the process, where the numbers live, and what has to hold up.
-          </p>
-          <div className="mt-8">
-            <CtaRow />
+      {/* ── ASSESSMENT CTA ───────────────────────────────────── */}
+      <section style={{ backgroundColor: '#080e1a', padding: '120px 0' }}>
+        <div
+          style={{
+            maxWidth: '1160px',
+            margin: '0 auto',
+            padding: '0 40px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            gap: '60px',
+            flexWrap: 'wrap',
+          }}
+        >
+          {/* Left */}
+          <div style={{ flex: '1 1 400px' }}>
+            <p
+              style={{
+                fontSize: '11px',
+                fontWeight: '500',
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                color: '#c9a84c',
+                marginBottom: '16px',
+              }}
+            >
+              Free Tool
+            </p>
+            <h2
+              style={{
+                fontSize: 'clamp(36px, 4vw, 56px)',
+                lineHeight: '1.08',
+                marginBottom: '20px',
+                fontFamily: "'Space Grotesk', sans-serif",
+                color: '#ffffff',
+              }}
+            >
+              Know where you stand.
+            </h2>
+            <p
+              style={{
+                fontSize: '15px',
+                color: '#9aa0b0',
+                maxWidth: '480px',
+                lineHeight: '1.7',
+                marginBottom: '36px',
+              }}
+            >
+              10 questions. Instant analysis. Personalized recommendations from
+              an AI consultant trained on federal and commercial implementation
+              patterns.
+            </p>
+            <Link
+              href="/assessment"
+              style={{
+                backgroundColor: '#c9a84c',
+                color: '#080e1a',
+                padding: '13px 28px',
+                fontSize: '13px',
+                fontWeight: '500',
+                letterSpacing: '0.04em',
+                borderRadius: '3px',
+                display: 'inline-block',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.boxShadow = '0 0 20px rgba(201,168,76,0.35)';
+                e.currentTarget.style.transform = 'translateY(-1px)';
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.boxShadow = 'none';
+                e.currentTarget.style.transform = 'translateY(0)';
+              }}
+            >
+              Start the Assessment
+            </Link>
+          </div>
+
+          {/* Right: stats */}
+          <div
+            style={{
+              flex: '0 0 auto',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '32px',
+              paddingTop: '8px',
+            }}
+          >
+            {[
+              { value: '10', unit: 'Questions' },
+              { value: '~4', unit: 'Minutes' },
+              { value: '1', unit: 'Instant Report' },
+            ].map((s) => (
+              <div key={s.unit}>
+                <p
+                  style={{
+                    fontFamily: "'Space Grotesk', sans-serif",
+                    fontSize: '36px',
+                    fontWeight: '500',
+                    color: '#ffffff',
+                    lineHeight: '1',
+                    letterSpacing: '-0.02em',
+                  }}
+                >
+                  {s.value}
+                </p>
+                <p
+                  style={{
+                    fontSize: '11px',
+                    letterSpacing: '0.1em',
+                    textTransform: 'uppercase',
+                    color: '#9aa0b0',
+                    marginTop: '6px',
+                  }}
+                >
+                  {s.unit}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

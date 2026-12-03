@@ -1,48 +1,33 @@
 import './globals.css';
-import { Inter, Space_Grotesk } from 'next/font/google';
 import NavBar from './components/NavBar';
-import Footer from './components/Footer';
-import { safeHttpUrl, siteUrl, structuredData } from '../lib/site';
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-space',
-  display: 'swap',
-});
+import Logo from './components/Logo';
+import Link from 'next/link';
+import { siteUrl, structuredData } from '../lib/site';
 
 const description =
-  'Logos Nova helps leaders turn pilots into working systems for planning, close, and reporting. A one-person Austin practice.';
+  'AI Automation Consulting for Federal and Commercial Clients. SDVOSB Certified. Austin, Texas.';
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'AI that holds up in finance and operations | Logos Nova',
-    template: '%s | Logos Nova',
+    default: 'Logos Nova LLC | AI Automation Consulting',
+    template: '%s | Logos Nova LLC',
   },
   description,
-  applicationName: 'Logos Nova',
-  authors: [{ name: 'Danjerr Presson', url: siteUrl }],
+  applicationName: 'Logos Nova LLC',
   robots: { index: true, follow: true },
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: '/',
-    siteName: 'Logos Nova',
-    title: 'AI that holds up in finance and operations | Logos Nova',
+    siteName: 'Logos Nova LLC',
+    title: 'Logos Nova LLC | AI Automation Consulting',
     description,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI that holds up in finance and operations | Logos Nova',
+    title: 'Logos Nova LLC | AI Automation Consulting',
     description,
   },
 };
@@ -53,21 +38,105 @@ export const viewport = {
   initialScale: 1,
 };
 
+const footerLinks = [
+  { href: '/about', label: 'About' },
+  { href: '/services', label: 'Services' },
+  { href: '/assessment', label: 'Assessment' },
+  { href: '/contact', label: 'Contact' },
+  { href: '/privacy', label: 'Privacy' },
+];
+
 export default function RootLayout({ children }) {
-  const linkedin = safeHttpUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL);
-  const jsonLd = structuredData(linkedin);
+  const jsonLd = structuredData(null);
 
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body className="min-h-screen bg-navy">
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body style={{ backgroundColor: '#080e1a', minHeight: '100vh' }}>
+        <a className="skip-link" href="#main">Skip to content</a>
         <NavBar />
-        <main id="main" className="pt-16">
-          {children}
-        </main>
-        <Footer />
+        <main id="main" style={{ paddingTop: '64px' }}>{children}</main>
+
+        <footer
+          style={{
+            backgroundColor: '#080e1a',
+            borderTop: '1px solid rgba(255,255,255,0.06)',
+          }}
+        >
+          {/* Main footer row */}
+          <div
+            style={{
+              maxWidth: '1160px',
+              margin: '0 auto',
+              padding: '56px 40px 40px',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              textAlign: 'center',
+            }}
+          >
+            {/* Logo lockup */}
+            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', width: '100%' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <Logo size={24} />
+                <span
+                  style={{
+                    fontFamily: "'Space Grotesk', sans-serif",
+                    fontSize: '12px',
+                    fontWeight: '500',
+                    letterSpacing: '0.1em',
+                    color: '#ffffff',
+                  }}
+                >
+                  LOGOS NOVA
+                </span>
+              </div>
+            </div>
+            <p style={{ fontSize: '12px', color: '#9aa0b0', lineHeight: '1.6', marginTop: '16px' }}>
+              AI automation consulting for federal and commercial clients.
+            </p>
+            <p style={{ fontSize: '12px', color: '#9aa0b0', lineHeight: '1.6', marginTop: '8px' }}>
+              Austin, Texas.
+            </p>
+
+            {/* Nav links */}
+            <div style={{ display: 'flex', gap: '32px', flexWrap: 'wrap', justifyContent: 'center', marginTop: '40px' }}>
+              {footerLinks.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  style={{ fontSize: '12px', color: '#9aa0b0' }}
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Copyright */}
+          <p
+            style={{
+              color: 'rgba(255,255,255,0.25)',
+              fontSize: '12px',
+              textAlign: 'center',
+              marginTop: '24px',
+              paddingTop: '24px',
+              borderTop: '1px solid rgba(255,255,255,0.06)',
+              maxWidth: '1160px',
+              margin: '24px auto 0',
+              padding: '24px 40px 32px',
+            }}
+          >
+            © 2026 Logos Nova LLC. All rights reserved.
+          </p>
+        </footer>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

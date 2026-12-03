@@ -3,7 +3,7 @@ import { pageMeta } from '../../lib/site';
 export const metadata = pageMeta({
   title: 'AI Readiness Assessment',
   description:
-    'Ten questions on data, process, leadership, and technical readiness. You get a score, strengths, gaps, and a short note.',
+    '10 questions. Instant analysis. Personalized recommendations from an AI consultant trained on federal and commercial implementation patterns.',
   path: '/assessment',
 });
 

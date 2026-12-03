@@ -15,16 +15,9 @@ export default function SupernovaCanvas() {
     const cx = 250;
     const cy = 250;
     const MAX_RADIUS = 180;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      ctx.beginPath();
-      ctx.arc(cx, cy, 8, 0, Math.PI * 2);
-      ctx.fillStyle = '#c9a84c';
-      ctx.fill();
-      return;
-    }
     const NUM_RAYS = 12;
 
-    // Build particles. Stagger starting positions.
+    // Build particles — stagger starting positions
     const particles = Array.from({ length: NUM_RAYS }, (_, i) => ({
       angle: (i / NUM_RAYS) * Math.PI * 2,
       dist: (i / NUM_RAYS) * MAX_RADIUS,   // staggered start
@@ -97,7 +90,7 @@ export default function SupernovaCanvas() {
       ref={canvasRef}
       width={500}
       height={500}
-      style={{ opacity: 0.85, width: '100%', height: 'auto' }}
+      style={{ opacity: 0.85 }}
     />
   );
 }
