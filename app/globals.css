@@ -116,6 +116,43 @@ a {
   top: 12px;
 }
 
+.hero-copy {
+  flex: 1 1 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.credibility-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 10px;
+  width: 100%;
+}
+
+.credibility-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+}
+
+.credibility-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9aa0b0;
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .hero-copy {
+    flex: 0 0 58%;
+    max-width: 58%;
+  }
+}
+
 @keyframes spin {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }

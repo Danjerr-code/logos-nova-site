@@ -70,7 +70,7 @@ export default function HomePage() {
           }}
         >
           {/* Left column — 55% */}
-          <div style={{ flex: '0 0 58%', minWidth: 0 }}>
+          <div className="hero-copy">
 
           {/* Label */}
           <p
@@ -165,36 +165,18 @@ export default function HomePage() {
 
           {/* Stats row */}
           <div
+            className="credibility-row"
             style={{
               marginTop: '80px',
               paddingTop: '32px',
               borderTop: '1px solid rgba(255,255,255,0.06)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '24px',
-              flexWrap: 'nowrap',
-              overflowX: 'auto',
             }}
           >
-            {stats.flatMap((s, i) => {
-              const label = (
-                <span
-                  key={s.label}
-                  style={{
-                    fontSize: '11px',
-                    letterSpacing: '0.08em',
-                    textTransform: 'uppercase',
-                    color: '#9aa0b0',
-                  }}
-                >
-                  {s.label}
-                </span>
-              );
-              if (i < stats.length - 1) {
-                return [
-                  label,
+            {stats.map((s, i) => (
+              <span className="credibility-item" key={s.label}>
+                <span className="credibility-label">{s.label}</span>
+                {i < stats.length - 1 ? (
                   <span
-                    key={s.label + '-dot'}
                     style={{
                       display: 'inline-block',
                       width: '4px',
@@ -204,11 +186,10 @@ export default function HomePage() {
                       opacity: 0.6,
                       flexShrink: 0,
                     }}
-                  />,
-                ];
-              }
-              return [label];
-            })}
+                  />
+                ) : null}
+              </span>
+            ))}
           </div>
 
           </div>{/* end left column */}
